@@ -2,6 +2,8 @@
 
 A phone app for scoring the board game Azul from photos of the player boards. It is at an early stage: see the [design](docs/design.md) and [plan](docs/plan.md).
 
+**Open the app:** <https://farrellm.github.io/azul/>
+
 ## Development
 
 Requires Node 22.12 or later; CI uses the version in `.nvmrc`.
