@@ -150,3 +150,126 @@ tr[aria-current] th {
 td:last-child {
   font-weight: 600;
 }
+
+.next {
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
+.next .primary {
+  margin-top: 0.75rem;
+}
+
+.player {
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  max-width: 22rem;
+  margin: 0 auto;
+}
+
+.space {
+  --tile: #fff;
+  --mark: #1c2733;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 2px solid #6b7785;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--mark);
+  background: var(--tile);
+  touch-action: manipulation;
+}
+
+.space.blue {
+  --tile: #2566a8;
+  --mark: #fff;
+}
+
+.space.yellow {
+  --tile: #f0b429;
+}
+
+.space.red {
+  --tile: #b83227;
+  --mark: #fff;
+}
+
+.space.black {
+  --tile: #2a2d31;
+  --mark: #fff;
+}
+
+/* A hint of the colour that belongs here, as printed on the board. */
+.space.empty {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--tile) 50%, #8b939c);
+  color: #a3231b;
+  background: color-mix(in srgb, var(--tile) 18%, #f6f3ec);
+}
+
+.space.new {
+  outline: 3px solid #1c2733;
+  outline-offset: 1px;
+}
+
+.space.problem {
+  outline: 3px dashed #a3231b;
+  outline-offset: 1px;
+}
+
+.space:focus-visible {
+  box-shadow: 0 0 0 6px #7fb2e5;
+}
+
+.floor {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 1.25rem;
+}
+
+.floor > :first-child {
+  flex: 1;
+  line-height: 1.3;
+}
+
+.floor button {
+  min-width: 2.75rem;
+  font-size: 1.25rem;
+  touch-action: manipulation;
+}
+
+.floor output {
+  min-width: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.points dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.points dt:nth-last-of-type(-n + 2),
+.points dd:nth-last-of-type(-n + 2) {
+  font-weight: 600;
+}

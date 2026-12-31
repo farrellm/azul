@@ -1,3 +1,4 @@
+import { BoardScreen } from './BoardScreen';
 import { GameScreen } from './GameScreen';
 import { HomeScreen } from './HomeScreen';
 import { NewGameScreen } from './NewGameScreen';
@@ -12,5 +13,7 @@ export function App() {
       return <NewGameScreen />;
     case 'game':
       return <GameScreen key={route.id} id={route.id} />;
+    case 'board':
+      return <BoardScreen key={route.id} id={route.id} />;
   }
 }

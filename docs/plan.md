@@ -64,7 +64,7 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 **Done when:** a game can be created, closed and resumed on a phone-sized screen.
 
-### PR 6: Board entry and confirmation
+### ✅ PR 6: Board entry and confirmation
 - Tappable 5×5 wall with new tiles highlighted, and a floor counter
 - Live points for each tile and the round total
 - Highlighted check failures that block confirmation

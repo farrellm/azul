@@ -1,6 +1,8 @@
 import type { Game } from '../game/game';
 import { nextBoard } from '../game/nextBoard';
 import { scoreGame } from '../game/scoreGame';
+import { formatPoints } from './formatPoints';
+import { openRoute } from './route';
 
 export function Scoreboard({ game }: { game: Game }) {
   const { rounds, totals } = scoreGame(game);
@@ -11,11 +13,16 @@ export function Scoreboard({ game }: { game: Game }) {
     <>
       <h1>{next ? `Round ${next.round + 1}` : 'Game over'}</h1>
       {next && (
-        <p className="card">
+        <div className="card next">
           Next board: <strong>{next.player.name}</strong>
-          <br />
-          <small>Entering boards isn’t available yet.</small>
-        </p>
+          <button
+            type="button"
+            className="primary"
+            onClick={() => openRoute({ screen: 'board', id: game.id })}
+          >
+            Enter board
+          </button>
+        </div>
       )}
       <table>
         <thead>
@@ -39,8 +46,7 @@ export function Scoreboard({ game }: { game: Game }) {
   );
 }
 
-/** Points gained or lost in a round, or a dash for a board not yet confirmed. */
+/** A dash stands for a board not yet confirmed. */
 function formatChange(change: number | undefined): string {
-  if (change === undefined) return '–';
-  return change < 0 ? `−${-change}` : `+${change}`;
+  return change === undefined ? '–' : formatPoints(change);
 }
