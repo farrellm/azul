@@ -1,6 +1,6 @@
 # Azul Scorer: Plan
 
-Implements [design.md](design.md). Each numbered item is one PR that leaves the main branch working and deployable.
+Implements [design.md](design.md). Each numbered item is one PR that leaves the main branch working and deployable. Finished items are marked ✅.
 
 ## Milestones
 
@@ -28,14 +28,14 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 ## Milestone 1: Foundation and rules
 
-### PR 1: Project scaffold
+### ✅ PR 1: Project scaffold
 - Vite, React, strict TypeScript, linting, Vitest and Playwright
 - CI running lint, type check, tests and build; deployment to GitHub Pages
 - Minimal web manifest and offline cache
 
 **Done when:** CI passes, and the deployed page installs on a phone and opens in airplane mode.
 
-### PR 2: Round scoring
+### ✅ PR 2: Round scoring
 - Wall types and the fixed colour pattern
 - Wall comparison, tile scoring, floor penalty and the floor at 0
 - Consistency checks: missing tile, more than one new tile in a row
