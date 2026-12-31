@@ -13,9 +13,13 @@ export interface Player {
   name: string;
 }
 
+/** The version of the `Game` format that this version of the app reads and writes. */
+export const SCHEMA_VERSION = 1;
+
 /** What was observed. Scores are derived by `scoreGame`, never stored. */
 export interface Game {
   id: string;
+  /** `SCHEMA_VERSION` when the game was saved. */
   schemaVersion: number;
   createdAt: string;
   /** Always `'standard'` in v1. */

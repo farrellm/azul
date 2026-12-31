@@ -50,14 +50,15 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 ## Milestone 2: Manual scorer
 
-### PR 4: Storage
+### ✅ PR 4: Storage
 - Save, load, list and delete games in IndexedDB, with a schema version
-- Request persistent storage
+- A function to request persistent storage, for PR 5 to call
 
 **Done when:** a game survives a reload, and an unknown schema version gives a clear error without losing data.
 
 ### PR 5: Game setup and scoreboard
-- Home screen: new game, resume, delete
+- Home screen: new game, resume, delete, including games that can't be read
+- Request persistent storage when a game is created
 - Player entry for 2–4 players
 - Scoreboard with round, totals and whose board is next
 
