@@ -1,8 +1,16 @@
+import { GameScreen } from './GameScreen';
+import { HomeScreen } from './HomeScreen';
+import { NewGameScreen } from './NewGameScreen';
+import { useRoute } from './route';
+
 export function App() {
-  return (
-    <main>
-      <h1>Azul Scorer</h1>
-      <p>Scoring isn’t available yet.</p>
-    </main>
-  );
+  const route = useRoute();
+  switch (route.screen) {
+    case 'home':
+      return <HomeScreen />;
+    case 'new':
+      return <NewGameScreen />;
+    case 'game':
+      return <GameScreen key={route.id} id={route.id} />;
+  }
 }

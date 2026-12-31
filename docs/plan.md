@@ -56,7 +56,7 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 **Done when:** a game survives a reload, and an unknown schema version gives a clear error without losing data.
 
-### PR 5: Game setup and scoreboard
+### ✅ PR 5: Game setup and scoreboard
 - Home screen: new game, resume, delete, including games that can't be read
 - Request persistent storage when a game is created
 - Player entry for 2–4 players
