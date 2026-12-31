@@ -116,11 +116,11 @@ interface Game {
   createdAt: string;
   wallType: 'standard' | 'variant';       // always 'standard' in v1
   players: { id: string; name: string }[];
-  rounds: Record<string, Observation>[];  // keyed by player id
+  rounds: Partial<Record<string, Observation>>[]; // keyed by player id; no entry until confirmed
 }
 ```
 
-- **Scores are never stored.** They are recomputed from the observations, so correcting round 2 automatically fixes every later total. If a correction makes a later round inconsistent, that round is flagged.
+- **Scores are never stored.** They are recomputed from the observations, so correcting round 2 automatically fixes every later total. If a correction makes a later round inconsistent, that round is flagged. So is any round after one that now ends the game. Final standings are withheld until every flag is resolved.
 - **Walls store colours, not booleans,** although v1 derives the colour from position. Together with `wallType`, this lets v2 add the variant wall without a data migration.
 - **Photos are discarded after confirmation** by default. An opt-in setting keeps them, with their confirmed readings, to improve recognition (section 6).
 

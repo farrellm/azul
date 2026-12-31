@@ -6,7 +6,7 @@ Implements [design.md](design.md). Each numbered item is one PR that leaves the 
 
 | # | Milestone | Result | PRs |
 |---|---|---|---|
-| 1 | Foundation and rules | Deployed shell; complete, tested scoring | 1–3 |
+| 1 ✅ | Foundation and rules | Deployed shell; complete, tested scoring | 1–3 |
 | 2 | Manual scorer | **Usable at the table**, without photos | 4–7 |
 | 3 | Recognition spike | First classifier, with measured accuracy | 8–10 |
 | 4 | Photo scoring | **The app as envisioned** | 11–14 |
@@ -42,7 +42,7 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 **Done when:** tests cover the design's worked example, isolated tiles, runs in both directions, tiles that join two runs, every floor count from 0 to 7, and both checks.
 
-### PR 3: Full-game scoring
+### ✅ PR 3: Full-game scoring
 - `Game` and `Observation` types, including `wallType`, with scores derived across rounds
 - End-of-game detection, bonuses and tie-breaks
 
