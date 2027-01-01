@@ -5,7 +5,9 @@ export type Route =
   | { screen: 'new' }
   | { screen: 'game'; id: string }
   /** Entry of the game's next board. */
-  | { screen: 'board'; id: string };
+  | { screen: 'board'; id: string }
+  /** Correction of a board already confirmed. `round` is an index. */
+  | { screen: 'correction'; id: string; round: number; playerId: string };
 
 /**
  * Screens are kept in the URL's hash, so the phone's back button and reloading
@@ -21,12 +23,20 @@ export function routeHash(route: Route): string {
       return `#/game/${route.id}`;
     case 'board':
       return `#/game/${route.id}/board`;
+    case 'correction':
+      // Rounds are numbered from 1 wherever the player can see them.
+      return `#/game/${route.id}/round/${route.round + 1}/${route.playerId}`;
   }
 }
 
 /** Anything unknown leads home. */
 export function parseHash(hash: string): Route {
   if (hash === '#/new') return { screen: 'new' };
+  const [, gameId, round, playerId] =
+    /^#\/game\/([\w-]+)\/round\/([1-9]\d*)\/([\w-]+)$/.exec(hash) ?? [];
+  if (gameId !== undefined && playerId !== undefined) {
+    return { screen: 'correction', id: gameId, round: Number(round) - 1, playerId };
+  }
   const [, id, board] = /^#\/game\/([\w-]+)(\/board)?$/.exec(hash) ?? [];
   if (id === undefined) return { screen: 'home' };
   return { screen: board === undefined ? 'game' : 'board', id };

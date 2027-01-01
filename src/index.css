@@ -273,3 +273,91 @@ td:last-child {
 .points dd:nth-last-of-type(-n + 2) {
   font-weight: 600;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.problems {
+  margin: 1rem 0;
+  border: 2px solid #a3231b;
+  overflow-wrap: anywhere;
+}
+
+.problems p {
+  margin: 0.5rem 0;
+}
+
+.history {
+  table-layout: fixed;
+}
+
+.history th,
+.history td {
+  padding: 0.25rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.history th:first-child {
+  width: 1.5rem;
+}
+
+.history button {
+  width: 100%;
+  padding: 0.25rem;
+  line-height: 1.3;
+}
+
+.history td:last-child {
+  font-weight: normal;
+}
+
+.history .flagged {
+  border: 2px dashed #a3231b;
+  color: #a3231b;
+}
+
+.result {
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.standings {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.standings h2 {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 0 0.5rem;
+}
+
+.standings h2 > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.standings dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.standings dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

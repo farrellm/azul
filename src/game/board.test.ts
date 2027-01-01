@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { wallFrom } from '../scoring/testWall';
 import { emptyWall, type Wall } from '../scoring/wall';
-import { boardBefore, confirmBoard } from './board';
+import { boardBefore, confirmBoard, removeRoundsAfter } from './board';
 import { createGame } from './createGame';
 import type { Observation } from './game';
 
@@ -54,4 +54,13 @@ test('confirming again replaces the earlier reading', () => {
 test('a round can’t be skipped', () => {
   const { game, ann } = setUp();
   expect(() => confirmBoard(game, 1, ann, observe(first))).toThrow(RangeError);
+});
+
+test('removing later rounds keeps the given one and leaves the original game alone', () => {
+  const { game, ann } = setUp();
+  let played = confirmBoard(game, 0, ann, observe(first));
+  played = confirmBoard(played, 1, ann, observe(second));
+  expect(removeRoundsAfter(played, 0).rounds).toEqual([{ [ann]: observe(first) }]);
+  expect(removeRoundsAfter(played, 1)).toEqual(played);
+  expect(played.rounds).toHaveLength(2);
 });

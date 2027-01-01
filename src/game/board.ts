@@ -33,3 +33,8 @@ export function confirmBoard(
   rounds[round] = { ...rounds[round], [playerId]: observation };
   return { ...game, rounds };
 }
+
+/** A copy of the game without the rounds that follow the one at index `round`. */
+export function removeRoundsAfter(game: Game, round: number): Game {
+  return { ...game, rounds: game.rounds.slice(0, round + 1) };
+}

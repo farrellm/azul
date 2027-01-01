@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Game } from '../game/game';
 import { nextBoard } from '../game/nextBoard';
+import { scoreGame } from '../game/scoreGame';
 import { deleteGame, listGames, type SavedGame } from '../game/storage';
 import { errorMessage } from './errorMessage';
 import { routeHash } from './route';
@@ -65,12 +66,14 @@ export function HomeScreen() {
 
 function GameLink({ game }: { game: Game }) {
   const next = nextBoard(game);
+  const finished = scoreGame(game).standings ? 'Finished' : 'Needs correcting';
+  const status = next ? `Round ${next.round + 1}` : finished;
   const date = new Date(game.createdAt).toLocaleDateString(undefined, { dateStyle: 'medium' });
   return (
     <a href={routeHash({ screen: 'game', id: game.id })}>
       <strong>{playerNames(game)}</strong>
       <br />
-      {next ? `Round ${next.round + 1}` : 'Finished'} · {date}
+      {status} · {date}
     </a>
   );
 }

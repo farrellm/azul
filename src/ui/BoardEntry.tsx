@@ -16,13 +16,15 @@ interface BoardEntryProps {
   previous: Board;
   /** The reading to start from, whether from a photo or by hand. */
   initial: Observation;
+  /** What to do on this screen. */
+  hint: string;
   saving: boolean;
   /** Only called with a reading that passes every check. */
   onConfirm: (observation: Observation) => void;
 }
 
 /** Shows a reading of a standard board, with its score, to correct and confirm. */
-export function BoardEntry({ previous, initial, saving, onConfirm }: BoardEntryProps) {
+export function BoardEntry({ previous, initial, hint, saving, onConfirm }: BoardEntryProps) {
   const [observation, setObservation] = useState(initial);
   const { wall, floorCount } = observation;
   const problems = checkRound(previous.wall, wall);
@@ -60,7 +62,7 @@ export function BoardEntry({ previous, initial, saving, onConfirm }: BoardEntryP
 
   return (
     <>
-      <p>Tap the spaces that gained a tile this round.</p>
+      <p>{hint}</p>
       <div className="wall" role="group" aria-label="Wall">
         {wall.flatMap((tiles, row) =>
           tiles.map((_, col) => {

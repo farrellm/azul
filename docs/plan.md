@@ -7,7 +7,7 @@ Implements [design.md](design.md). Each numbered item is one PR that leaves the 
 | # | Milestone | Result | PRs |
 |---|---|---|---|
 | 1 ✅ | Foundation and rules | Deployed shell; complete, tested scoring | 1–3 |
-| 2 | Manual scorer | **Usable at the table**, without photos | 4–7 |
+| 2 ✅ | Manual scorer | **Usable at the table**, without photos | 4–7 |
 | 3 | Recognition spike | First classifier, with measured accuracy | 8–10 |
 | 4 | Photo scoring | **The app as envisioned** | 11–14 |
 | 5 | **v1.0 release** | Reliable on real phones; collects photos for improvement | 15–16 |
@@ -71,7 +71,7 @@ Recognition is the main risk, so milestone 3 can start right after PR 1, in para
 
 **Done when:** a Playwright test plays a full round for two players. This screen takes an `Observation` as input so photo entry can reuse it.
 
-### PR 7: Finishing and correcting games
+### ✅ PR 7: Finishing and correcting games
 - Final standings with a bonus breakdown
 - Round history, with editing of any earlier round
 

@@ -6,6 +6,7 @@ test.each<Route>([
   { screen: 'new' },
   { screen: 'game', id: 'a1-b2' },
   { screen: 'board', id: 'a1-b2' },
+  { screen: 'correction', id: 'a1-b2', round: 0, playerId: 'c3-d4' },
 ])(
   'reads back the hash for $screen',
   (route) => {
@@ -13,6 +14,6 @@ test.each<Route>([
   },
 );
 
-test.each(['', '#', '#/game/', '#/game/a1/other', '#/unknown'])('leads home from %j', (hash) => {
+test.each(['', '#', '#/game/', '#/game/a1/other', '#/unknown', '#/game/a1/round/0/b2'])('leads home from %j', (hash) => {
   expect(parseHash(hash)).toEqual({ screen: 'home' });
 });
